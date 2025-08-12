@@ -18,7 +18,7 @@ const Projects = [
   {
     name: "Weather-App",
     Desc: "This project is a sleek, responsive weather forecasting app that allows users to search for any city and instantly view the latest weather conditions using the WeatherAPI. Designed for both desktop and mobile screens, it presents weather data in a clean, user-friendly layout with icon-based visual feedback.",
-    gitrepo: "https://github.com/Vrajcoding/weather-apps",
+    gitrepo: "https://github.com/Vrajcoding/weather-app",
     photos: weatherPhoto
   }
 ];

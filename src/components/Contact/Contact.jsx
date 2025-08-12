@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import emailjs from "@emailjs/browser";
 
 
 gsap.registerPlugin(ScrollTrigger);
 const isMobile = window.innerWidth < 768;
 const Contact = () => {
  const card = useRef();
+ const formRef = useRef(null);
 
  useGSAP(() => {
    gsap.from(".contact-section",{
@@ -25,7 +27,7 @@ const Contact = () => {
   const [formdata, setformdata] = useState({
     name : "",
     email:"",
-    meassge:""
+    message:""
   });
 
   const handleChange = (e) => {
@@ -35,8 +37,25 @@ const Contact = () => {
         [name]:value
       })
   }
-  const handleonSubmit = (e) => {
+  const handleonSubmit = async (e) => {
       e.preventDefault();
+      try {
+       await emailjs.sendForm(
+         import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
+         import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
+         formRef.current,
+         import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY,
+        )
+         console.log(formdata);
+        setformdata({
+        name:"",
+        email: "",
+        message: ""
+      })
+      } catch(err) {
+        console.log("Email js error",err);
+      }
+      
   }
   return (
     <section className="px-6 md:px-20 py-20 w-full max-w-7xl mx-auto contact-section" ref={card}>
@@ -49,6 +68,7 @@ const Contact = () => {
             action=""
             className="bg-transparent backdrop-blur-sm p-6 md:p-8 shadow-lg"
             onSubmit={handleonSubmit}
+            ref={formRef}
           >
             <div className="flex flex-col mb-6">
               <label
@@ -62,6 +82,8 @@ const Contact = () => {
                 name="name"
                 className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400 outline-none transition text-white placeholder-white/40"
                 placeholder="Your name"
+                value={formdata.name}
+                onChange={handleChange}
               />
             </div>
 
@@ -77,6 +99,8 @@ const Contact = () => {
                 name="email"
                 className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400 outline-none transition text-white placeholder-white/40"
                 placeholder="your.email@example.com"
+                value={formdata.email}
+                onChange={handleChange}
               />
             </div>
 
@@ -92,6 +116,8 @@ const Contact = () => {
                 rows="5"
                 className="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/20 focus:border-blue-400 focus:ring-1 focus:ring-blue-400 outline-none transition text-white placeholder-white/40"
                 placeholder="Your message here..."
+                value={formdata.message}
+                onChange={handleChange}
               ></textarea>
             </div>
 

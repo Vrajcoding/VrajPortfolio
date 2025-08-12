@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { TypeAnimation } from 'react-type-animation';
 
+
 const Name = () => {
   const scope = useRef();
 
